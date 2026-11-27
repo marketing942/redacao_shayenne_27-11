@@ -1,0 +1,856 @@
+/* =========================================================
+   CPPEM · LIVE DE REDAÇÃO — Prof.ª Shayenne · 27/11
+   -----------------------------------------------------
+   Mesmo sistema visual da Isolada de Redação: Oxanium nos
+   títulos, Rajdhani na interface, ouro #AF9256 sobre preto,
+   fios de 1px em ouro translúcido e grão por cima de tudo.
+
+   Diferença de propósito: lá a página vende um curso e tem
+   cena de abertura; aqui ela captura um lead em uma tela.
+   Por isso nada de canvas, brasas ou animação de entrada —
+   o formulário aparece junto com a dobra, sem espera.
+
+   O destaque dentro de um título troca a COR, nunca a
+   fonte: ouro claro puxando para brasa.
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #AF9256;
+  --gold-light: #C9AE7A;
+  --gold-pale:  #F0DCB0;
+  --gold-dark:  #8A7040;
+
+  --ember:      #D6452C;
+  --ember-hot:  #FF6A45;
+
+  --bg:   #0A0A0B;
+  --bg-2: #111115;
+  --bg-3: #18181E;
+
+  --border:        rgba(175,146,86,.18);
+  --border-soft:   rgba(175,146,86,.10);
+  --border-active: rgba(175,146,86,.55);
+
+  --text:      #E8E4D9;
+  --text-dim:  #ADA99B;
+  --text-mute: #87847A;
+
+  --font-title: 'Oxanium', system-ui, sans-serif;
+  --font-ui:    'Rajdhani', system-ui, sans-serif;
+
+  --nav-h: 72px;
+  --ease:  cubic-bezier(.4,0,.2,1);
+  --maxw:  1180px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+em { font-style: normal; }
+strong, .hero__lead strong { color: var(--gold-pale); font-weight: 700; }
+
+/* Barra de rolagem: só o polegar, fino e vermelho-brasa. O Firefox fica
+   isolado no @supports porque no Chrome 121+ scrollbar-color anularia o
+   estilo webkit. */
+::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--ember-hot), var(--ember) 60%, #8E2417);
+  border-radius: 8px; border: 2px solid transparent; background-clip: padding-box;
+}
+@supports (-moz-appearance: none) {
+  html { scrollbar-width: thin; scrollbar-color: var(--ember) transparent; }
+}
+
+/* 16px de respiro lateral é o PISO no celular: nada encosta na borda da
+   tela, nem em aparelho de 320px. Acima de 720px a margem abre para 32. */
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+/* Grão: uma folha fixa de ruído por cima de tudo, sem capturar clique. */
+.grain {
+  position: fixed; inset: -50%; z-index: 41; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ─── TIPOGRAFIA ──────────────────────────────────────── */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-title); font-size: 12px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px;
+}
+.eyebrow--ember { color: var(--ember-hot); }
+
+/* "SÓ HOJE" não é uma etiqueta de categoria como as outras eyebrows — é o
+   prazo. Ganha caixa, borda e pulso para ler como aviso, não como rótulo. */
+.eyebrow--hoje {
+  padding: 7px 14px; border: 1px solid rgba(214,69,44,.45);
+  background: rgba(214,69,44,.12); color: #FFB4A0;
+  font-size: 13px; letter-spacing: .26em;
+  animation: hojePulse 2.6s ease-in-out infinite;
+}
+@keyframes hojePulse {
+  50% { border-color: rgba(255,106,69,.85); background: rgba(214,69,44,.2); }
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--ember-hot);
+  box-shadow: 0 0 0 0 rgba(255,106,69,.7); animation: ping 1.8s infinite;
+  flex: none;
+}
+@keyframes ping {
+  70%  { box-shadow: 0 0 0 10px rgba(255,106,69,0); }
+  100% { box-shadow: 0 0 0 0  rgba(255,106,69,0); }
+}
+
+.h2 {
+  font-family: var(--font-title); font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.1;
+  letter-spacing: -.01em; color: #fff;
+}
+.h2 em, .hero__title em, .cadastro__titulo em {
+  font-family: inherit; font-weight: inherit;
+  background: linear-gradient(90deg, var(--gold-pale), var(--ember-hot));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ─── BOTÕES ──────────────────────────────────────────── */
+.btn {
+  position: relative; display: inline-flex; align-items: center;
+  justify-content: center; gap: 12px;
+  padding: 16px 28px; font-size: 1rem;
+  font-family: var(--font-title); font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: #1a1206;
+  background: linear-gradient(180deg, var(--gold-pale), var(--gold) 55%, var(--gold-dark));
+  border: 0; cursor: pointer; overflow: hidden; isolation: isolate;
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: transform .2s var(--ease), filter .2s var(--ease);
+}
+/* LUSTRO — duas camadas, e cada uma tem um trabalho.
+
+   ::after é o brilho automático: uma faixa clara que atravessa o botão de
+   tempo em tempo, para o olho achar o botão sem precisar procurar.
+   ::before é o brilho do HOVER: entra só quando o ponteiro está em cima,
+   mais rápido e mais forte, confirmando que aquilo ali é clicável.
+
+   Separar os dois é o que permite o hover acontecer no meio da passagem
+   automática sem uma animação cortar a outra. */
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg,
+    transparent 30%,
+    rgba(255,255,255,.35) 42%,
+    rgba(255,255,255,.92) 50%,
+    rgba(255,255,255,.35) 58%,
+    transparent 70%);
+  transform: translateX(-130%); animation: btnShine 3s 1s infinite;
+}
+@keyframes btnShine {
+  0%, 62%   { transform: translateX(-130%); }
+  88%, 100% { transform: translateX(130%); }
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.8) 50%, transparent 65%);
+  transform: translateX(-130%); opacity: 0;
+}
+.btn:hover::before { animation: btnShine 0.75s linear; opacity: 1; }
+
+/* O halo é drop-shadow, não box-shadow. O botão tem clip-path (o canto
+   chanfrado da marca), e clip-path RECORTA a box-shadow junto — o halo
+   simplesmente não apareceria. O filtro é aplicado depois do recorte, então
+   a sombra acompanha o chanfro. */
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1) saturate(1.05) drop-shadow(0 5px 14px rgba(175,146,86,.5));
+}
+.btn:active { transform: translateY(0); filter: brightness(1.02); }
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn:disabled::after { animation: none; }
+.btn svg {
+  width: 20px; height: 20px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.btn--block { width: 100%; }
+.btn--sm { padding: 10px 18px; font-size: .82rem; gap: 8px; }
+.btn--sm svg { width: 16px; height: 16px; }
+.btn--lg { padding: 18px 34px; font-size: 1.05rem; }
+
+/* O secundário não brilha: dois botões brilhando lado a lado anulam um ao
+   outro, e o que importa aqui é o download. */
+.btn--ghost {
+  color: var(--gold-pale); background: transparent;
+  border: 1px solid var(--border-active);
+  clip-path: none;
+}
+.btn--ghost::after, .btn--ghost::before { display: none; }
+.btn--ghost:hover { background: rgba(175,146,86,.1); filter: none; transform: none; }
+
+/* ─── HEADER ──────────────────────────────────────────── */
+.header {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+  background: rgba(10,10,11,.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header__in {
+  height: 100%; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px;
+}
+.brand img { width: 128px; height: auto; }
+/* Só o selo recebe o margin-left:auto. Pondo nos dois, o auto de cada um
+   abre um vão no meio e o selo acaba no centro da barra, longe do botão com
+   quem ele forma par. */
+.header__live {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-title); font-size: 12px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gold-pale);
+  padding: 8px 14px; border: 1px solid var(--border);
+  background: rgba(214,69,44,.08);
+  margin-left: auto;
+}
+/* Em tela estreita o selo sai e o botão fica: entre informar o horário e
+   dar o caminho da inscrição, o caminho vale mais. */
+@media (max-width: 560px) {
+  .header__live { display: none; }
+  .header__in > .btn { padding: 9px 14px; font-size: .76rem; }
+}
+
+/* ─── HERO ────────────────────────────────────────────── */
+/* Os paddings são curtos de propósito: em notebook (~860px úteis) a hero
+   inteira — título, contagem, aviso e o formulário com o botão — precisa
+   caber sem rolagem. Cada respiro a mais aqui empurra o botão para fora. */
+.hero { position: relative; padding: 32px 0 56px; overflow: hidden; isolation: isolate; }
+
+/* O fundo desce 10% além da seção para que o degradê do pé termine dentro
+   da próxima, sem emenda visível. */
+.hero__bg { position: absolute; inset: 0 0 -10%; z-index: -2; pointer-events: none; }
+
+/* No desktop o fundo da hero é o CHOQUE (logo abaixo) — o emblema estático
+   saiu daqui para não haver dois leões na mesma tela. */
+.hero__photo { position: absolute; inset: 0; display: none; }
+
+/* MOBILE: coluna única, o texto corre por cima e a figura tem a altura toda
+   para si — aqui a Shayenne entra inteira. Opacidade mais baixa porque o
+   texto passa DIRETO por cima dela, sem cartão no meio. */
+@media (max-width: 760px) {
+  /* Ela cai para .1: no celular a figura divide o fundo com o choque, e as
+     duas imagens em força igual viram borrão atrás do texto. */
+  .hero__photo {
+    display: block;
+    background: url("public/banner-shayenne-mobile.webp") no-repeat 62% top;
+    background-size: cover;
+    opacity: .1;
+  }
+  /* Véu cheio por cima dela. No desktop o texto tem metade da tela só para
+     si; aqui ele passa em cima da figura do começo ao fim, e sem este véu
+     os olhos dela caem bem atrás de uma linha de texto. */
+  .hero__shade::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,.72) 45%, var(--bg) 100%);
+  }
+}
+
+/* ─── O CHOQUE: CPPEM × PMPE ──────────────────────────────
+   Toda a marcação de tempo da cena mora nestas duas medidas. O instante do
+   impacto é a soma das duas, e é com essa soma que clarão, anéis, costura e
+   tremor são atrasados — por isso a cena continua sincronizada se você mexer
+   nos números, sem precisar recalcular cada delay na mão.
+
+   --ch-entra  quando a cena começa
+   --ch-voo    quanto dura o voo até o encontro
+   --ch-bate   o instante do impacto (derivado)
+   ───────────────────────────────────────────────────────── */
+.hero {
+  --ch-entra: .25s;
+  --ch-voo:   .85s;
+  --ch-bate:  calc(var(--ch-entra) + var(--ch-voo));
+  /* Onde o encontro acontece. O clarão e os anéis leem daqui, então mover o
+     par move o estouro junto. */
+  /* No celular o par sobe para 24%: a coluna é única e, no meio da hero, ele
+     nasceria inteiro atrás do cartão do formulário. Lá em cima ele divide
+     espaço só com o título, que tem entrelinhas para ele respirar. */
+  --ch-x: 50%;
+  --ch-y: 24%;
+}
+/* No desktop o emblema vai para a direita, na faixa livre entre o fim das
+   linhas da descrição e a borda do cartão — e não no meio do parágrafo, onde
+   ele disputava a leitura letra a letra. */
+@media (min-width: 980px) { .hero { --ch-x: 52.5%; --ch-y: 46%; } }
+
+/* O tamanho do emblema vem da ALTURA, não da largura: as duas metades são
+   dimensionadas pela altura comum, e é isso que faz as bordas se encontrarem
+   na mesma medida e a figura fechar. */
+.choque {
+  --ch-alt: clamp(190px, 27vw, 330px);
+  position: absolute; left: var(--ch-x); top: var(--ch-y);
+  transform: translate(-50%, -50%);
+  animation: choqueAcalma 2.4s var(--ch-entra) both;
+}
+/* A cena nasce acesa, estoura no impacto e desce para o brilho de fundo —
+   senão o par continuaria competindo com o texto que vive por cima dele.
+   35,4% de 2,4s = 0,85s, exatamente o --ch-voo. */
+@keyframes choqueAcalma {
+  0%, 35.4% { opacity: .92; filter: brightness(1); }
+  37%       { opacity: 1;   filter: brightness(2.1) drop-shadow(0 0 34px rgba(255,190,120,.95)); }
+  100%      { opacity: .55; filter: brightness(1); }
+}
+
+/* O par é quem treme: as marcas já têm a animação do voo, e duas animações
+   de transform no mesmo elemento se anulam. */
+.choque__par {
+  display: flex; align-items: center; justify-content: center;
+  animation: choqueTremor .5s var(--ch-bate) cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes choqueTremor {
+  10%  { transform: translate(-6px, 3px) rotate(-.5deg); }
+  25%  { transform: translate(7px, -4px) rotate(.5deg); }
+  40%  { transform: translate(-5px, 2px); }
+  55%  { transform: translate(3px, -1px); }
+  100% { transform: none; }
+}
+
+/* Cada metade é uma caixa de METADE da largura que o logo teria inteiro, com
+   a imagem no tamanho cheio por trás. `background-position: left` deixa à
+   vista só o lado esquerdo; `right`, só o direito. O corte cai no eixo exato
+   de cada logo, e nenhum arquivo precisou ser recortado.
+
+   As larguras saem da proporção real de cada arquivo (leão 400x465, brasão
+   497x502) dividida por 2 — por isso as duas metades não têm a mesma
+   largura: cada logo mantém as suas proporções, como deve. */
+.choque__metade {
+  height: var(--ch-alt); flex: none;
+  background-repeat: no-repeat; background-size: auto 100%;
+}
+/* --w é a largura do logo INTEIRO; a largura final é metade dela.
+
+   Os dois voam inteiros e só viram metades NO IMPACTO: a animação chCorta
+   encolhe a caixa de --w para --w/2 no instante da batida. Como o fundo está
+   ancorado (`left` num, `right` no outro) e tem tamanho fixo, encolher a
+   caixa apara justamente o lado virado para a colisão — as faces que se
+   bateram. O que sobra são os dois lados de fora, soldados. */
+.choque__metade--cppem {
+  --w: calc(var(--ch-alt) * 400 / 465);
+  width: calc(var(--w) / 2);
+  background-image: url("public/emblema-leao.webp");
+  background-position: left center;
+  animation:
+    chVoaEsq var(--ch-voo) var(--ch-entra) cubic-bezier(.55,0,.85,.35) both,
+    chCorta  .34s var(--ch-bate) cubic-bezier(.3,1.5,.5,1) both;
+}
+.choque__metade--pmpe {
+  --w: calc(var(--ch-alt) * 497 / 502);
+  width: calc(var(--w) / 2);
+  background-image: url("public/brasao-pmpe.png");
+  background-position: right center;
+  animation:
+    chVoaDir var(--ch-voo) var(--ch-entra) cubic-bezier(.55,0,.85,.35) both,
+    chCorta  .34s var(--ch-bate) cubic-bezier(.3,1.5,.5,1) both;
+}
+/* O fill `both` segura a largura CHEIA durante todo o voo: antes do atraso a
+   animação aplica o quadro inicial. Por isso a largura de repouso declarada
+   acima já é a metade — ela só entra em cena quando chCorta termina. */
+@keyframes chCorta {
+  from { width: var(--w); }
+  to   { width: calc(var(--w) / 2); }
+}
+/* Entram inclinadas para o lado em que correm e endireitam ao frear no
+   centro: é o que faz o movimento parecer peso, e não deslize. Nada de
+   scale: as duas metades precisam chegar na medida exata uma da outra, ou a
+   figura não fecha. */
+@keyframes chVoaEsq {
+  0%   { transform: translateX(-70vw) rotate(-14deg); opacity: 0; }
+  22%  { opacity: 1; }
+  100% { transform: translateX(0) rotate(0); opacity: 1; }
+}
+@keyframes chVoaDir {
+  0%   { transform: translateX(70vw) rotate(14deg); opacity: 0; }
+  22%  { opacity: 1; }
+  100% { transform: translateX(0) rotate(0); opacity: 1; }
+}
+
+/* O CORTE. É um vão fino entre as duas metades, com um fio de ouro aceso no
+   meio — a solda. Antes do impacto ele tem altura zero: nasce no encontro,
+   não antes dele. */
+.choque__corte {
+  width: clamp(5px, .9vw, 9px); align-self: stretch; flex: none;
+  position: relative;
+  background: var(--bg);
+  transform: scaleY(0);
+  animation: chCorte .7s var(--ch-bate) cubic-bezier(.2,.9,.3,1) both;
+}
+/* A solda é desenhada com força total de propósito: a cena inteira termina
+   em opacidade baixa (choqueAcalma), e um fio discreto some junto com ela.
+   O que precisa continuar legível depois que tudo baixa é exatamente a
+   emenda — é ela que diz "juntos". */
+.choque__corte::after {
+  content: ""; position: absolute; top: 2%; bottom: 2%; left: 50%;
+  width: 3px; transform: translateX(-50%);
+  background: linear-gradient(180deg,
+    transparent, #FFF3DC 14%, var(--gold-pale) 30%,
+    var(--ember-hot) 50%, var(--gold-pale) 70%, #FFF3DC 86%, transparent);
+  box-shadow: 0 0 10px rgba(255,190,120,1), 0 0 26px rgba(255,106,69,.85);
+}
+@keyframes chCorte {
+  0%   { transform: scaleY(0);    opacity: 1; }
+  60%  { transform: scaleY(1.04); opacity: 1; }
+  100% { transform: scaleY(1);    opacity: .85; }
+}
+
+/* ─── O ESTOURO ───────────────────────────────────────── */
+.impacto { position: absolute; inset: 0; pointer-events: none; }
+.impacto > * {
+  position: absolute; left: var(--ch-x); top: var(--ch-y);
+  transform: translate(-50%, -50%);
+}
+.impacto__clarao {
+  width: 150vmax; height: 150vmax; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255,250,235,1) 0%, rgba(255,190,120,.65) 7%, rgba(214,69,44,.22) 20%, transparent 42%);
+  animation: chClarao .7s var(--ch-bate) ease-out both;
+}
+@keyframes chClarao { 0% { opacity: 0; } 9% { opacity: 1; } 100% { opacity: 0; } }
+
+/* O risco horizontal que rasga a tela no instante da batida. */
+.impacto__risco {
+  width: 140vw; height: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,106,69,.8) 30%, #fff 50%, rgba(255,106,69,.8) 70%, transparent);
+  box-shadow: 0 0 20px rgba(255,190,120,.9);
+  animation: chRisco .85s var(--ch-bate) cubic-bezier(.2,.9,.3,1) both;
+}
+@keyframes chRisco {
+  0%   { transform: translate(-50%, -50%) scaleX(0); opacity: 1; }
+  35%  { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scaleX(1); opacity: 0; }
+}
+
+.impacto__anel {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 3px solid var(--gold-pale);
+  box-shadow: 0 0 24px rgba(255,106,69,.8), inset 0 0 24px rgba(255,106,69,.5);
+  opacity: 0;
+  animation: chAnel .95s var(--ch-bate) cubic-bezier(.1,.7,.3,1) both;
+}
+.impacto__anel--2 { animation-delay: calc(var(--ch-bate) + .1s);  border-color: var(--ember-hot); }
+.impacto__anel--3 { animation-delay: calc(var(--ch-bate) + .22s); border-width: 1px; }
+@keyframes chAnel {
+  0%   { transform: translate(-50%, -50%) scale(0);  opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(22); opacity: 0; border-width: 0; }
+}
+
+/* Escurece as bordas, o topo (onde passa o menu) e o pé (emenda com a seção
+   seguinte), preservando um miolo aceso atrás do título. */
+.hero__shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10,10,11,.7) 0%, transparent 16%, transparent 62%, var(--bg) 94%),
+    radial-gradient(120% 90% at 52% 36%, transparent 46%, rgba(10,10,11,.6) 100%);
+}
+/* Véu leve da esquerda até o meio, onde mora o texto. É de propósito mais
+   fraco que o da isolada: lá a sombra cobria um retrato aceso, aqui cobre um
+   emblema escuro — o mesmo véu apagaria o leão junto. */
+@media (min-width: 980px) {
+  .hero__shade::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,10,11,.88) 0%, rgba(10,10,11,.52) 30%, transparent 56%);
+  }
+}
+
+.hero__grid {
+  position: absolute; inset: 0; opacity: .3;
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+.hero__glow {
+  position: absolute; top: 38%; left: 46%; transform: translate(-50%, -50%);
+  width: 900px; height: 900px; max-width: 140vw;
+  background: radial-gradient(circle, rgba(214,69,44,.3), rgba(175,146,86,.1) 35%, transparent 65%);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% { opacity: .62; transform: translate(-50%, -50%) scale(.93); }
+}
+/* A ordem do HTML é a do celular: texto → formulário → contagem/professora.
+   No desktop as áreas recolocam a contagem embaixo do texto, à esquerda, e o
+   formulário sobe para a coluna da direita, atravessando as duas linhas. */
+.hero__in {
+  position: relative; display: grid; gap: 28px; align-items: start;
+  grid-template-areas: "main" "form" "after";
+}
+.pitch        { grid-area: main; }
+.cadastro     { grid-area: form; }
+.pitch__after { grid-area: after; }
+
+@media (min-width: 980px) {
+  .hero { padding: 40px 0 72px; }
+  .hero__in {
+    grid-template-columns: 1fr 400px;
+    grid-template-areas: "main form" "after form";
+    column-gap: 48px; row-gap: 24px;
+  }
+}
+
+.hero__title {
+  font-family: var(--font-title); font-weight: 800; color: #fff;
+  font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.05;
+  letter-spacing: -.02em; margin-bottom: 14px;
+}
+.hero__kicker {
+  display: block; font-size: 13px; font-weight: 700;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.hero__lead {
+  color: var(--text-dim); font-size: 1.05rem; max-width: 56ch;
+  margin-bottom: 18px;
+}
+
+/* Quando e onde, em uma linha. Substituiu três quadros que repetiam o selo
+   do topo, a contagem e o aviso logo abaixo — e, de quebra, devolveram ao
+   fundo o espaço que eles tampavam. */
+/* display:block, não flex: o parágrafo é uma frase corrida com <b> no meio,
+   e no flex cada pedaço de texto virava um item próprio — no celular a
+   frase se quebrava em quatro colunas desalinhadas. */
+.hero__onde {
+  display: block;
+  padding-left: 14px; margin-bottom: 16px;
+  border-left: 2px solid var(--gold-dark);
+  font-size: 1rem; color: var(--text-dim);
+}
+.hero__onde b {
+  font-family: var(--font-title); font-weight: 700; color: var(--gold-pale);
+}
+
+/* Aviso da gravação: o único bloco em brasa da página, porque é o único
+   argumento de urgência real que ela tem. */
+.alert {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 16px; margin-bottom: 0;
+  border: 1px solid rgba(214,69,44,.35);
+  border-left: 3px solid var(--ember-hot);
+  background: rgba(214,69,44,.08);
+}
+.alert svg {
+  width: 22px; height: 22px; flex: none; margin-top: 2px;
+  fill: none; stroke: var(--ember-hot); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.alert p { font-size: .98rem; color: var(--text-dim); }
+.alert strong { color: #FFD9CC; }
+
+/* ─── CONTAGEM ────────────────────────────────────────── */
+/* Uma faixa, não uma pilha: o rótulo corre ao lado dos números. Empilhado
+   (rótulo em cima, três blocos grandes embaixo) ela comia ~110px de altura,
+   e era o que jogava o botão do formulário para fora da tela do notebook. */
+.countdown {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  margin-bottom: 18px;
+}
+.countdown__label {
+  font-family: var(--font-title); font-size: 11px;
+  font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--text-mute);
+}
+.countdown__clock { display: flex; align-items: center; gap: 6px; }
+.countdown__unit {
+  min-width: 58px; padding: 6px 8px; text-align: center;
+  border: 1px solid var(--border); background: rgba(17,17,21,.72);
+}
+.countdown__unit b {
+  display: block; font-family: var(--font-title); font-size: 1.4rem;
+  font-weight: 800; line-height: 1; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.countdown__unit span {
+  display: block; font-size: 10px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--text-mute); margin-top: 3px;
+}
+.countdown__clock i {
+  font-family: var(--font-title); font-size: 1.1rem; font-weight: 700;
+  color: var(--gold-dark);
+}
+/* Quando a live já começou, o relógio sai e entra o aviso ao vivo. */
+.countdown.is-live .countdown__clock { display: none; }
+.countdown.is-live .countdown__label {
+  font-size: 1.1rem; letter-spacing: .08em; color: var(--ember-hot);
+}
+
+/* ─── ASSINATURA NA HERO ──────────────────────────────── */
+.prof {
+  display: flex; align-items: center; gap: 14px;
+  padding-top: 18px; border-top: 1px solid var(--border-soft);
+}
+.prof img {
+  width: 68px; height: 68px; flex: none; border-radius: 50%;
+  object-fit: cover; object-position: top center;
+  border: 1px solid var(--border-active);
+}
+.prof figcaption { display: flex; flex-direction: column; }
+.prof > figcaption > b {
+  font-family: var(--font-title); font-weight: 700; color: var(--gold-pale);
+}
+.prof span { font-size: .9rem; color: var(--text-mute); }
+.prof span b { color: var(--gold); font-weight: 700; }
+
+/* ─── CADASTRO ────────────────────────────────────────── */
+@media (min-width: 980px) {
+  .cadastro { position: sticky; top: calc(var(--nav-h) + 24px); }
+}
+.cadastro__card {
+  position: relative;
+  padding: 28px 24px;
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+/* Fio de ouro no topo do cartão: a mesma assinatura das outras landings. */
+.cadastro__card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--ember-hot), transparent);
+}
+.cadastro__eyebrow {
+  display: inline-block; font-family: var(--font-title); font-size: 11px;
+  font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+}
+.cadastro__titulo {
+  font-family: var(--font-title); font-weight: 700; color: #fff;
+  font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em;
+}
+.cadastro__sub {
+  color: var(--text-dim); font-size: .98rem; margin-top: 8px;
+}
+
+.form { margin-top: 22px; display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--font-title); font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim);
+}
+.field input {
+  font-family: var(--font-ui); font-size: 1.02rem; font-weight: 500;
+  color: var(--text); background: rgba(0,0,0,.4);
+  border: 1px solid var(--border); padding: 13px 14px;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.field input::placeholder { color: #5e5c55; }
+.field input:focus {
+  outline: none; border-color: var(--border-active);
+  box-shadow: 0 0 0 3px rgba(175,146,86,.14);
+}
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #15151a inset;
+}
+.field.has-error input { border-color: var(--ember); }
+.error { font-size: .86rem; color: var(--ember-hot); min-height: 0; }
+.field.has-error .error { min-height: 1.3em; }
+
+.note {
+  font-size: .85rem; color: var(--text-mute); text-align: center;
+  line-height: 1.5;
+}
+.note b { color: var(--gold-pale); }
+
+/* ─── CARTÃO DE CONFIRMAÇÃO ───────────────────────────── */
+.cadastro__card--ok { text-align: center; }
+.cadastro__card--ok .btn { margin-top: 14px; }
+.ok__check {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  margin: 0 auto 16px; border-radius: 50%;
+  border: 1px solid var(--border-active);
+  background: rgba(175,146,86,.12);
+}
+.ok__check svg {
+  width: 26px; height: 26px; fill: none; stroke: var(--gold-pale);
+  stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.ok__texto { color: var(--text-dim); margin-top: 10px; }
+.ok__texto b {
+  font-family: var(--font-title); font-size: 1.2rem; color: var(--gold-pale);
+  font-variant-numeric: tabular-nums;
+}
+/* A barra confirma na tela o tempo que o texto anuncia. A duração real vem
+   do script (--dur), para não existir o mesmo "5s" em dois arquivos. */
+.ok__bar {
+  height: 3px; margin: 16px 0 4px; background: rgba(175,146,86,.14);
+  overflow: hidden;
+}
+.ok__bar span {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--ember-hot));
+  transform-origin: left; transform: scaleX(0);
+  animation: okFill var(--dur, 5s) linear forwards;
+}
+@keyframes okFill { to { transform: scaleX(1); } }
+
+/* ─── A PROFESSORA ────────────────────────────────────── */
+.section--prof { background: var(--bg-2); }
+
+.bio { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 860px) {
+  .bio { grid-template-columns: 300px 1fr; gap: 48px; }
+}
+
+.bio__foto { position: relative; }
+/* height:auto é obrigatório aqui. Sem ele o atributo height="716" do <img>
+   vira a altura em CSS enquanto a largura obedece ao 100%, e a Shayenne sai
+   espremida na horizontal. Com aspect-ratio + cover o recorte é previsível
+   em qualquer largura de coluna. */
+.bio__foto img {
+  width: 100%; max-width: 300px; height: auto; margin: 0 auto;
+  aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%;
+  border: 1px solid var(--border);
+  /* Mesmo canto chanfrado dos botões: é a assinatura da marca. */
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+/* O selo das 8 aprovações: o número é o argumento, então ele é o que cresce. */
+.bio__foto figcaption {
+  position: absolute; right: 8px; bottom: -14px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, var(--bg-3), var(--bg));
+  border: 1px solid var(--border-active);
+}
+@media (min-width: 860px) { .bio__foto figcaption { right: -10px; } }
+.bio__foto figcaption b {
+  font-family: var(--font-title); font-size: 2.1rem; font-weight: 800;
+  line-height: 1; color: var(--gold-pale);
+}
+.bio__foto figcaption span {
+  font-size: 11px; line-height: 1.3; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-mute);
+}
+
+.bio__lead { color: var(--text-dim); font-size: 1.05rem; margin: 14px 0 22px; }
+
+/* As aprovações. Duas colunas a partir do tablet; a linha larga (o resultado
+   que ainda não saiu) ocupa a faixa inteira porque o texto dela é maior. */
+.aprov {
+  list-style: none; display: grid; gap: 1px;
+  background: var(--border-soft); border: 1px solid var(--border);
+}
+@media (min-width: 560px) { .aprov { grid-template-columns: 1fr 1fr; } }
+.aprov li {
+  background: var(--bg-3); padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.aprov--wide { grid-column: 1 / -1; }
+.aprov b {
+  font-family: var(--font-title); font-size: 1.02rem; font-weight: 700;
+  color: var(--gold-pale);
+}
+.aprov span { font-size: .88rem; color: var(--text-mute); }
+
+.quote {
+  margin-top: 22px; padding-left: 18px;
+  border-left: 2px solid var(--ember);
+  font-family: var(--font-title); font-size: 1.1rem; font-style: italic;
+  line-height: 1.5; color: var(--text);
+}
+
+/* ─── SEÇÃO DE CONTEÚDO ───────────────────────────────── */
+.section { padding: 56px 0; border-top: 1px solid var(--border-soft); }
+@media (min-width: 720px) { .section { padding: 72px 0; } }
+.section__head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+
+.cards { display: grid; gap: 20px; }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  padding: 26px 22px; background: var(--bg-2);
+  border: 1px solid var(--border-soft);
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.card:hover { border-color: var(--border); transform: translateY(-3px); }
+.card b {
+  display: block; font-family: var(--font-title); font-size: 13px;
+  font-weight: 700; letter-spacing: .2em; color: var(--gold-dark);
+  margin-bottom: 12px;
+}
+.card h3 {
+  font-family: var(--font-title); font-size: 1.22rem; font-weight: 700;
+  color: var(--gold-pale); margin-bottom: 8px;
+}
+.card p { color: var(--text-dim); font-size: .98rem; }
+
+.cta-faixa {
+  margin-top: 44px; padding: 26px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+}
+.cta-faixa p { font-family: var(--font-title); font-size: 1.15rem; }
+.cta-faixa b { color: var(--gold-pale); }
+@media (min-width: 720px) {
+  .cta-faixa { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
+/* ─── BARRA FIXA DO CELULAR ───────────────────────────── */
+/* Entra deslizando de baixo quando o formulário sai da tela (o script põe
+   .is-on). No desktop não existe: lá o formulário é sticky e já acompanha a
+   rolagem o tempo todo. */
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(10,10,11,.94);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  transform: translateY(110%); transition: transform .35s var(--ease);
+}
+.dock.is-on { transform: none; }
+.dock__txt { display: flex; flex-direction: column; line-height: 1.2; }
+.dock__txt b { font-family: var(--font-title); color: var(--gold-pale); font-size: .98rem; }
+.dock__txt small { font-size: 11px; color: var(--ember-hot); letter-spacing: .08em; text-transform: uppercase; }
+@media (min-width: 980px) { .dock { display: none; } }
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.footer { padding: 40px 0; border-top: 1px solid var(--border-soft); }
+.footer__in {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  text-align: center;
+}
+.footer img { width: 112px; height: auto; opacity: .55; }
+.footer p { font-size: .86rem; color: var(--text-mute); }
+
+/* ─── ACESSIBILIDADE ──────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+  }
+  /* O choque não "some" aqui: cada animação dele tem fill `both`, então
+     zerar duração e atraso entrega o quadro final — as duas marcas já
+     coladas, costura acesa, estouro extinto. Quem pediu menos movimento vê
+     a cena pronta, não uma tela vazia. */
+  /* A barra de progresso é informação, não enfeite: sem animação ela fica
+     cheia, o que ainda é honesto — o número no texto segue contando. */
+  .ok__bar span { transform: scaleX(1); }
+}

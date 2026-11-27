@@ -1,0 +1,14 @@
+# Dependências e build
+node_modules/
+.vercel/
+
+# Segredos — nunca versionar
+.env
+.env.*
+*.local
+
+# Lixo de sistema e de ferramentas
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

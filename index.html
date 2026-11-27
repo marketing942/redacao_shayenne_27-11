@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <!-- Google Tag Manager (mesmo container das demais landings do CPPEM).
+       Precisa ser o primeiro script do <head>: é ele que carrega a PixelX. -->
+  <script>(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+  'https://sgtm.cppem.com.br/metrics/'+dl;f.parentNode.insertBefore(j,f);})
+  (window,document,'script','dataLayer');</script>
+  <!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A0A0B">
+
+<title>Live de Redação — Prof.ª Shayenne · hoje às 19h30</title>
+<meta name="description" content="Como preparar sua redação da PMPE do zero. Ao vivo hoje às 19h30 no YouTube, com a Prof.ª Shayenne. A transmissão não fica salva. Cadastre-se e baixe o material da live.">
+
+<link rel="icon" href="public/favicon.ico" sizes="48x48">
+<link rel="icon" href="public/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="public/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="Vapple-touch-icon" href="public/favicon-192.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CPPEM Concursos Públicos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Live de Redação com a Prof.ª Shayenne — hoje às 19h30">
+<meta property="og:description" content="Como preparar sua redação da PMPE do zero. Ao vivo no YouTube, sem gravação. Cadastre-se e baixe o material.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="public/emblema-leao.webp" fetchpriority="high">
+<link rel="preload" as="image" href="public/brasao-pmpe.png" fetchpriority="high">
+<link rel="preload" as="image" href="public/banner-shayenne-mobile.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://sgtm.cppem.com.br/ns.html?id=GTM-PJ379FLQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="#topo" aria-label="CPPEM Concursos Públicos">
+      <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239">
+    </a>
+    <span class="header__live" aria-hidden="true">
+      <span class="dot"></span>Hoje · 19h30
+    </span>
+    <!-- Gancho 1 de 5. Sempre à vista: quem rolou longe do formulário volta
+         para ele em um clique, sem ter de procurar. -->
+    <a class="btn btn--sm js-ancora" href="#cadastro"><span>Quero o material</span></a>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <!-- Fundo em quatro camadas, a mesma receita da isolada: a imagem embaixo,
+       a sombra que a escurece para o texto poder viver em cima, a malha de
+       1px e o clarão vermelho que respira.
+
+       A imagem vem por CSS, não por <img>, porque ela MUDA DE PAPEL com a
+       tela: no desktop é o emblema do leão (a Shayenne não cabe entre o
+       texto e o formulário sem ficar com o rosto atrás do cartão); no
+       celular, coluna única, é ela inteira. Ver scripts/crop-banner-shayenne.py. -->
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__photo"></span>
+
+    <!-- O CHOQUE. Não são dois emblemas lado a lado: é UM emblema só,
+         metade leão do CPPEM (lado esquerdo) e metade brasão da PMPE (lado
+         direito), partidos pelo próprio eixo e separados por um corte fino.
+         Cada metade entra pelo seu lado, elas se encontram no centro e
+         fecham a figura — "estamos juntos" dito pela forma.
+
+         Cada metade é uma caixa com METADE da largura do emblema inteiro,
+         com a imagem de fundo na altura cheia: `background-position: left`
+         mostra o lado esquerdo, `right` mostra o direito. Assim o corte cai
+         exatamente no eixo de cada logo, sem recorte em arquivo.
+
+         É tudo CSS, sem uma linha de JS: a cena é uma sequência de delays
+         calculados sobre --ch-entra e --ch-voo (ver styles.css). Com JS
+         orquestrando, um erro ali poderia travar a página — e esta página
+         existe para captar lead, não para exibir animação. Pelo mesmo
+         motivo NADA do conteúdo espera o choque: o formulário está
+         preenchível desde o primeiro quadro. -->
+    <div class="choque">
+      <div class="choque__par">
+        <span class="choque__metade choque__metade--cppem"></span>
+        <span class="choque__corte"></span>
+        <span class="choque__metade choque__metade--pmpe"></span>
+      </div>
+    </div>
+
+    <span class="hero__shade"></span>
+    <span class="hero__grid"></span>
+
+    <!-- Clarão e anéis ficam ACIMA da sombra: são o estouro do impacto, e
+         sob a sombra eles chegariam abafados. -->
+    <div class="impacto">
+      <span class="impacto__clarao"></span>
+      <span class="impacto__risco"></span>
+      <span class="impacto__anel"></span>
+      <span class="impacto__anel impacto__anel--2"></span>
+      <span class="impacto__anel impacto__anel--3"></span>
+    </div>
+
+    <span class="hero__glow"></span>
+  </div>
+
+  <div class="wrap hero__in">
+
+    <!-- ─── coluna esquerda: a oferta ─────────────────── -->
+    <div class="pitch">
+      <span class="eyebrow eyebrow--ember eyebrow--hoje"><span class="dot"></span>Só hoje</span>
+
+      <h1 class="hero__title">
+        Como preparar sua redação da <em>PMPE do zero</em>
+      </h1>
+
+      <p class="hero__lead">
+        Uma aula ao vivo com a <strong>Prof.ª Shayenne</strong> para quem olha a folha
+        de redação e não sabe por onde começar. Do zero: o que a banca cobra, como
+        montar a estrutura e o que treinar primeiro.
+      </p>
+
+      <!-- Uma linha no lugar dos três quadros que estavam aqui: "19h30" já
+           está no selo do topo e na contagem, e "sem gravação" é o aviso
+           logo abaixo. Repetir os três em caixas competia com o formulário
+           e cobria a foto sem acrescentar nada. -->
+      <p class="hero__onde">
+        Hoje às <b>19h30</b>, ao vivo no <b>YouTube</b>
+      </p>
+
+      <!-- A contagem subiu para cá, junto do título: é o argumento de
+           urgência da página, e no rodapé da coluna ela caía fora da tela em
+           notebook. Em uma faixa, não em três blocos empilhados. -->
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <span class="countdown__label">Começa em</span>
+        <div class="countdown__clock">
+          <div class="countdown__unit"><b id="cdH">--</b><span>h</span></div>
+          <i aria-hidden="true">:</i>
+          <div class="countdown__unit"><b id="cdM">--</b><span>min</span></div>
+          <i aria-hidden="true">:</i>
+          <div class="countdown__unit"><b id="cdS">--</b><span>seg</span></div>
+        </div>
+      </div>
+
+      <div class="alert">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <p>A live <strong>não fica salva</strong> no YouTube.</p>
+      </div>
+
+    </div>
+
+    <!-- ─── coluna direita: o formulário ──────────────── -->
+    <div class="cadastro" id="cadastro">
+
+      <!-- Estado 1: o formulário. -->
+      <div class="cadastro__card" id="cardForm">
+        <span class="cadastro__eyebrow">Acesso gratuito</span>
+        <h2 class="cadastro__titulo">Cadastre-se e baixe o <em>material da live</em></h2>
+        <p class="cadastro__sub">Preencha os dados e o download do PDF começa na sequência.</p>
+
+        <!-- ⚠ NOMENCLATURA CANÔNICA — TRACKING.md §6.0. Não é estilo, é o
+             VÍNCULO: trocar um destes nomes faz o Lead não chegar ao Meta.
+             Copiada igual à da operacao-alvorada e da mentoria-individual.
+
+               <form>   id = IPEyzyfmJhKQEYIXAlZH (o id do painel da PixelX,
+                             o mesmo das outras landings do CPPEM)
+                        name = lead_form
+               nome     id = lead_name   name = name
+               e-mail   id = lead_email  name = email
+               telefone id = lead_phone  name = phone  class = pxa_mask_phone
+               botão    id = lead_submit  type = submit
+               erros    data-error-for = name | email | phone
+
+             Cada input precisa de id E name: a máscara da PixelX lê SÓ o
+             name, sem reserva (§6.1).
+
+             O Lead é disparado pelo PAINEL (Modelo A). A barreira de submit
+             do script.js PROPAGA quando os dados são válidos — cortar ali
+             zeraria a conversão. Por isso o site não tem emissor próprio. -->
+        <form class="form" name="lead_form" id="IPEyzyfmJhKQEYIXAlZH" novalidate>
+
+          <div class="field">
+            <label for="lead_name">Nome e sobrenome</label>
+            <input type="text" id="lead_name" name="name" autocomplete="name"
+                   placeholder="Maria Silva" required>
+            <span class="error" data-error-for="name"></span>
+          </div>
+
+          <div class="field">
+            <label for="lead_email">E-mail</label>
+            <input type="email" id="lead_email" name="email" autocomplete="email"
+                   inputmode="email" placeholder="seunome@email.com" required>
+            <span class="error" data-error-for="email"></span>
+          </div>
+
+          <div class="field">
+            <label for="lead_phone">WhatsApp</label>
+            <input type="text" id="lead_phone" name="phone" class="pxa_mask_phone"
+                   inputmode="tel" autocomplete="tel" placeholder="(81) 9 9999-9999" required>
+            <span class="error" data-error-for="phone"></span>
+          </div>
+
+          <button type="submit" class="btn btn--block" id="lead_submit">
+            <span>Quero meu acesso</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="note">Gratuito · Seus dados estão seguros · Sem spam.</p>
+        </form>
+      </div>
+
+      <!-- Estado 2: confirmação, contagem de 5s e download. -->
+      <div class="cadastro__card cadastro__card--ok" id="cardOk" hidden>
+        <span class="ok__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+        </span>
+
+        <h2 class="cadastro__titulo">Cadastro confirmado</h2>
+
+        <p class="ok__texto" role="status" aria-live="polite">
+          Seu download começa em <b id="okCount">5</b> segundos.
+        </p>
+
+        <div class="ok__bar" aria-hidden="true"><span id="okBar"></span></div>
+
+        <a class="btn btn--block" id="okDownload"
+           href="public/material-live-redacao-2711.pdf"
+           download="Live Redacao - Prof Shayenne - 27-11.pdf">
+          <span>Baixar o material agora</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        </a>
+
+        <a class="btn btn--ghost btn--block" id="okLive" href="#" target="_blank" rel="noopener">
+          <span>Entrar na live às 19h30</span>
+        </a>
+
+        <p class="note">
+          Guarde este link: a aula começa <b>hoje às 19h30</b> e não fica gravada.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- A assinatura da professora vem DEPOIS do formulário no HTML de
+         propósito: no celular, cada bloco a mais antes do form é um motivo a
+         mais para a pessoa não chegar nele. No desktop o grid a devolve para
+         baixo da coluna de texto, à esquerda. -->
+    <div class="pitch__after">
+      <figure class="prof">
+        <img src="public/shayenne.webp" alt="Prof.ª Shayenne" width="632" height="716" loading="lazy" decoding="async">
+        <figcaption>
+          <b>Prof.ª Shayenne</b>
+          <span>Aprovada em <b>8 concursos públicos</b> · CPPEM</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUEM É A PROFESSORA ──────────────────────────── -->
+<!-- Vem ANTES do conteúdo da aula de propósito: muita gente chega aqui por
+     anúncio e não conhece a Shayenne. Saber quem vai ensinar pesa mais, na
+     hora de decidir assistir, do que a lista de tópicos. Os números são os
+     mesmos da isolada (../isoladaShayenne/index.html, seção #professora). -->
+<section class="section section--prof" id="professora">
+  <div class="wrap bio">
+    <figure class="bio__foto">
+      <img src="public/shayenne.webp" alt="Prof.ª Shayenne" width="632" height="716" loading="lazy" decoding="async">
+      <figcaption><b>8</b><span>aprovações em<br>concursos públicos</span></figcaption>
+    </figure>
+
+    <div class="bio__txt">
+      <span class="eyebrow">Quem dá a aula</span>
+      <h2 class="h2">Prof.ª <em>Shayenne</em></h2>
+      <p class="bio__lead">
+        Aprovada em <strong>8 concursos públicos</strong>, Shayenne sabe por
+        experiência própria o que é sentar diante da folha de redação com a
+        vaga em jogo. É esse olhar de quem passou que ela leva para a aula: o
+        que a banca valoriza, o que ela desconta e o que separa o texto
+        mediano do texto aprovado.
+      </p>
+
+      <ul class="aprov">
+        <li><b>5º lugar</b><span>GCM São João</span></li>
+        <li><b>47º lugar</b><span>PMPB · ampla concorrência</span></li>
+        <li><b>Aprovada</b><span>PMPE 2024</span></li>
+        <li><b>Aprovada</b><span>GCM Santa Cruz do Capibaribe</span></li>
+        <li class="aprov--wide"><b>90% de acerto</b><span>Polícia Penal RN · aguardando resultado final</span></li>
+      </ul>
+
+      <blockquote class="quote">
+        “Redação não se aprende lendo. Se aprende escrevendo, errando e
+        reescrevendo com alguém apontando o caminho.”
+      </blockquote>
+
+      <!-- Gancho 3 de 5: logo depois da prova social. É o ponto em que a
+           pessoa acabou de descobrir quem ela é — e o momento de maior
+           disposição para se inscrever. -->
+      <a class="btn js-ancora" href="#cadastro">
+        <span>Quero assistir à aula dela</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── O QUE VAI SER VISTO ──────────────────────────── -->
+<section class="section" id="conteudo">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Na aula de hoje</span>
+      <h2 class="h2">Do zero até a <em>primeira redação treinada</em></h2>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <b>01</b>
+        <h3>O que a banca cobra</h3>
+        <p>Como a prova de redação da PMPE é avaliada e onde estão os pontos que o candidato perde sem perceber.</p>
+      </article>
+      <article class="card">
+        <b>02</b>
+        <h3>A estrutura que funciona</h3>
+        <p>Introdução, desenvolvimento e conclusão em um esqueleto simples, para você escrever sem travar na folha.</p>
+      </article>
+      <article class="card">
+        <b>03</b>
+        <h3>Começando de verdade</h3>
+        <p>O que treinar na primeira semana, com que frequência escrever e como corrigir o próprio texto.</p>
+      </article>
+    </div>
+
+    <!-- Gancho 4 de 5: o fecho da página. Repete o prazo porque é o último
+         lugar onde ele ainda muda a decisão. -->
+    <div class="cta-faixa">
+      <p>A aula é hoje às <b>19h30</b> e <b>não fica salva</b>.</p>
+      <a class="btn btn--lg js-ancora" href="#cadastro">
+        <span>Garantir meu acesso</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── BARRA FIXA DO CELULAR (gancho 5 de 5) ────────────
+     Só no celular, e só depois que o formulário sai da tela: enquanto ele
+     está à vista a barra seria concorrência dele, não ajuda. Some de novo na
+     tela de confirmação, quando o cadastro já foi feito. -->
+<div class="dock" id="dock" hidden>
+  <div class="dock__txt">
+    <b>Hoje, 19h30</b>
+    <small>Sem gravação</small>
+  </div>
+  <a class="btn btn--sm js-ancora" href="#cadastro"><span>Quero o material</span></a>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <img src="public/logo-cppem.png" alt="CPPEM Concursos Públicos" width="700" height="239" loading="lazy">
+    <p>© <span id="year">2026</span> CPPEM Concursos Públicos · Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
