@@ -43,7 +43,7 @@
     /* O arquivo entregue. O nome do atributo download é o nome que o
        inscrito vê na pasta de downloads — por isso ele é descritivo e sem
        acento, que alguns navegadores truncam. */
-    pdf: "public/material-live-redacao-2711.pdf",
+    pdf: "public/material-live-redacao-2711.pdf?v=2",
 
     /* Segundos de espera antes do download automático. O mesmo número
        alimenta o texto, a barra e o timer: um lugar só. */
